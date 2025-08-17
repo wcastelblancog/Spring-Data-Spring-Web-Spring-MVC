@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Ventas</title>
+</head>
+<body>
+<h1>Ventas</h1>
+<a th:href="@{/ventas/nueva}">Nueva Venta</a>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Usuario</th>
+        <th>Fecha</th>
+        <th>Total</th>
+    </tr>
+    <tr th:each="venta : ${ventas}">
+        <td th:text="${venta.id}"></td>
+        <td th:text="${venta.usuario.username}"></td>
+        <td th:text="${venta.fecha}"></td>
+        <td th:text="${#aggregates.sum(venta.detalles.![subtotal])}"></td>
+    </tr>
+</table>
+</body>
+</html>
